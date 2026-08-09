@@ -1,0 +1,22 @@
+extends ../layouts/main-layout.pug
+
+block content
+  main.orders-page
+    if orders.length <= 0
+      h1.orders-empty Nothing there!
+    else
+      ul.orders
+        each order in orders
+          li.orders__item
+            h1.orders__title Order ##{order._id}
+
+            .orders__meta
+                span.orders__user-name #{order.user.name}
+                span.orders__user-id ID: #{order.user.userId}
+
+
+            ul.orders__products
+              each p in order.items
+                li.orders__products-item
+                  span.product-name #{p.item.title}
+                  span.product-qty ×#{p.quantity}

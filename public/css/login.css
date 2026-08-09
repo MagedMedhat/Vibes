@@ -1,0 +1,314 @@
+/* public/css/login.css */
+/* ===== UNIQUE LOGIN STYLES ===== */
+.vibes-login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.vibes-login-card {
+  background: rgba(26, 26, 26, 0.9);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.vibes-login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+}
+
+.vibes-login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.vibes-login-header h1 {
+  color: #FFD700;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vibes-login-header p {
+  color: #ccc;
+  font-size: 1rem;
+}
+
+/* Form Styles */
+.vibes-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vibes-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vibes-form-group label {
+  color: #FFD700;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.vibes-form-group input {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.vibes-form-group input:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vibes-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.vibes-remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vibes-remember-me input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.vibes-remember-me label {
+  color: #ccc;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.vibes-forgot-password {
+  color: #FFD700;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.vibes-forgot-password:hover {
+  color: #FFF5B5;
+  text-decoration: underline;
+}
+
+/* Login Button */
+.vibes-login-btn {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #1a1a1a;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.vibes-login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+}
+
+.vibes-login-btn i {
+  font-size: 1.2rem;
+}
+
+/* Divider */
+.vibes-login-divider {
+  display: flex;
+  align-items: center;
+  margin: 25px 0;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.vibes-login-divider::before,
+.vibes-login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.vibes-login-divider span {
+  padding: 0 15px;
+}
+
+/* Social Login */
+.vibes-social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vibes-social-btn {
+  padding: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.vibes-social-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.vibes-social-btn.google:hover {
+  border-color: #DB4437;
+  color: #DB4437;
+}
+
+.vibes-social-btn.facebook:hover {
+  border-color: #4267B2;
+  color: #4267B2;
+}
+
+.vibes-social-btn i {
+  font-size: 1.2rem;
+}
+
+/* Footer */
+.vibes-login-footer {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.vibes-register-link {
+  color: #FFD700;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.vibes-register-link:hover {
+  color: #FFF5B5;
+  text-decoration: underline;
+}
+
+/* Error Messages */
+.vibes-login-error {
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #f44336;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.vibes-login-error.show {
+  display: block;
+  animation: vibesFadeIn 0.3s ease;
+}
+
+@keyframes vibesFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vibes-login-card {
+    padding: 30px 25px;
+  }
+  
+  .vibes-login-header h1 {
+    font-size: 2rem;
+  }
+  
+  .vibes-form-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .vibes-forgot-password {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .vibes-login-container {
+    padding: 15px;
+  }
+  
+  .vibes-login-card {
+    padding: 25px 20px;
+  }
+  
+  .vibes-login-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .vibes-login-btn,
+  .vibes-social-btn {
+    padding: 12px;
+    font-size: 1rem;
+  }
+  
+  .vibes-social-login {
+    gap: 10px;
+  }
+}
+
+.vibes-error {
+  background: #ffe6e6;
+  color: #b30000;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}

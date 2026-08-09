@@ -1,0 +1,59 @@
+extends ../layouts/main-layout.pug
+
+
+
+block content
+  .item-detail-container
+    if item
+      .item-detail
+        .item-image-section
+          img.item-detail-image(src=item.imageUrl alt=item.title)
+          .item-actions
+            form.add-to-cart-form(action="/cart" method="POST" target="hiddenFrame")
+                  input(type="hidden" name="itemId" value=item._id)
+                  button.add-to-cart-btn(type="submit")
+                    i.fas.fa-shopping-cart
+                    span Add to Cart
+           
+        
+        .item-info-section
+          nav.breadcrumb
+            //- a(href="/") Home
+            //- span.separator ›
+            //- a(href="/menu") Menu
+            //- span.separator ›
+            //- span.current= item.title
+          
+          h1.item-detail-title= item.title
+          .item-meta
+            span.item-category-large= item.category
+            span.item-price-large $#{item.price.toFixed(2)}
+          
+          .item-description-full
+            p= item.description
+          
+          //- .item-details
+          //-   .detail-group
+          //-     h3 Ingredients
+          //-     p Fresh ingredients prepared daily with care
+          //-   .detail-group
+          //-     h3 Preparation Time
+          //-     p 15-20 minutes
+          //-   .detail-group
+          //-     h3 Dietary Info
+          //-     p Contains gluten, dairy
+            
+          .back-navigation
+            a.back-to-menu(href="/menu")
+              i.fas.fa-arrow-left
+              span Back to Menu
+    
+    else
+      .error-state
+        i.fas.fa-exclamation-triangle
+        h2 Item Not Found
+        p The item you're looking for doesn't exist.
+        a.back-to-menu(href="/menu") Back to Menu
+
+block scripts
+  script(src="/js/item-detail.js")

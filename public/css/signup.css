@@ -1,0 +1,268 @@
+/* public/css/signup.css */
+/* ===== UNIQUE SIGNUP STYLES ===== */
+.vibes-signup-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.vibes-signup-card {
+  background: rgba(26, 26, 26, 0.9);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.vibes-signup-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+}
+
+.vibes-signup-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.vibes-signup-header h1 {
+  color: #FFD700;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vibes-signup-header p {
+  color: #ccc;
+  font-size: 1rem;
+}
+
+/* Form Styles */
+.vibes-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vibes-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vibes-form-group label {
+  color: #FFD700;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.vibes-form-group input {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.vibes-form-group input:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vibes-field-note {
+  color: #888;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vibes-field-note i {
+  color: #FFD700;
+  font-size: 0.7rem;
+}
+
+/* Form Row for side-by-side inputs */
+.vibes-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* Form Options */
+.vibes-form-options {
+  margin-top: 10px;
+}
+
+.vibes-terms-agreement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px;
+  background: rgba(255, 215, 0, 0.05);
+  border-radius: 10px;
+}
+
+.vibes-terms-agreement input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.vibes-terms-agreement label {
+  color: #ccc;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.vibes-terms-agreement a {
+  color: #FFD700;
+  text-decoration: none;
+}
+
+.vibes-terms-agreement a:hover {
+  text-decoration: underline;
+}
+
+/* Signup Button */
+.vibes-signup-btn {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #1a1a1a;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.vibes-signup-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+}
+
+.vibes-signup-btn i {
+  font-size: 1.2rem;
+}
+
+/* Divider */
+.vibes-signup-divider {
+  display: flex;
+  align-items: center;
+  margin: 25px 0;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.vibes-signup-divider::before,
+.vibes-signup-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.vibes-signup-divider span {
+  padding: 0 15px;
+}
+
+/* Footer */
+.vibes-signup-footer {
+  text-align: center;
+}
+
+.vibes-login-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFD700;
+  text-decoration: none;
+  padding: 12px 25px;
+  border: 1px solid #FFD700;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.vibes-login-link:hover {
+  background: rgba(255, 215, 0, 0.1);
+  transform: translateX(-5px);
+}
+
+.vibes-login-link i {
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vibes-signup-card {
+    padding: 30px 25px;
+  }
+  
+  .vibes-signup-header h1 {
+    font-size: 2rem;
+  }
+  
+  .vibes-form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vibes-signup-container {
+    padding: 15px;
+  }
+  
+  .vibes-signup-card {
+    padding: 25px 20px;
+  }
+  
+  .vibes-signup-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .vibes-signup-btn {
+    padding: 12px;
+    font-size: 1rem;
+  }
+  
+  .vibes-login-link {
+    padding: 10px 20px;
+  }
+}
+
+.vibes-error {
+  background: #ffe6e6;
+  color: #b30000;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}

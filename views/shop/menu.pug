@@ -1,0 +1,67 @@
+extends ../layouts/main-layout.pug
+
+
+
+block content
+  .menu-container
+    .menu-header
+      h1 Our Menu
+      p Discover our exquisite selection of culinary delights
+    
+    .menu-filters
+      .menu-search
+        input#menuSearch(
+          type="text"
+          placeholder="Search..."
+          autocomplete="off"
+        )
+        //i.fas.fa-search
+      
+      .filter-divider
+      
+    
+
+      .filter-buttons
+        button.filter-btn.active(data-category="all") All Items
+        button.filter-btn(data-category="appetizers") Appetizers
+        button.filter-btn(data-category="main-courses") Main Courses
+        button.filter-btn(data-category="desserts") Desserts
+        button.filter-btn(data-category="drinks") Drinks
+        button.filter-btn(data-category="specials") Specials
+    
+    .items-grid
+      if items && items.length > 0
+        each item in items
+          .item-card(data-category=item.category)
+            .card-image
+              //- CHANGE: Replace image with link wrapper
+              a.item-link(href=`/menu/${item._id}`)
+                img(src=item.imageUrl alt=item.title)
+              .card-overlay
+                //- CHANGE: Replace button with link
+                a.quick-view-btn(href=`/menu/${item._id}`)
+                  i.fas.fa-eye
+                  span View Details
+            .card-content
+              .card-header
+                a.item-title-link 
+                  h3.item-title= item.title
+                span.item-price $#{item.price.toFixed(2)}
+              p.item-description= item.description
+              .card-footer
+                span.item-category= item.category
+                form.add-to-cart-form(action="/cart" method="POST" target="hiddenFrame")
+                  input(type="hidden" name="itemId" value=item._id)
+                  button.add-to-cart-btn(type="submit")
+                    i.fas.fa-shopping-cart
+                    span Add to Cart
+      else
+        .empty-state
+          i.fas.fa-utensils
+          h3 No items available
+          p Check back later for our delicious menu items
+    
+    
+
+block scripts
+  script(src="/js/item-list.js")

@@ -1,0 +1,56 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/home.css")
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css")
+
+  body
+    .floating-elements
+      .floating-element.element-1 🍽️
+      .floating-element.element-2 🍷
+      .floating-element.element-3 🎵
+      .floating-element.element-4 ✨
+      .floating-element.element-5 🌙
+    
+    .particles-container
+    
+    .home-container
+      .logo-glow
+        .logo-circle
+          i.fas.fa-utensils
+      
+      .content-wrapper
+        h1.title.animate-fade-in Vibes
+        p.tagline.animate-slide-up
+          | Your music, your mood 
+          br
+          | your 
+          span.vibes-text.glow-text Vibes
+        
+        .feature-highlights
+          .feature
+            i.fas.fa-music
+            span Live Music
+          .feature
+            i.fas.fa-star
+            span Gourmet Dining
+          .feature
+            i.fas.fa-wine-glass-alt
+            span Craft Cocktails
+        
+        a.menu-btn.animate-pulse(href="/menu")
+          span.btn-content
+            i.fas.fa-chevron-right
+            | Discover Our Menu
+          .btn-shine
+
+      //- .scroll-indicator
+      //-   .scroll-arrow
+      //-     i.fas.fa-chevron-down
+      //-   p Scroll to explore

@@ -1,0 +1,231 @@
+extends ../layouts/main-layout.pug
+
+block content
+  .checkout-page-wrapper
+    .checkout-page-container
+      .checkout-page-header
+        h1 Complete Your Order
+        p.checkout-page-subtitle Just a few more steps to enjoy your delicious meal!
+        //- nav.checkout-breadcrumb
+        //-   a(href="/") Home
+        //-   span.separator ›
+        //-   a(href="/cart") Cart
+        //-   span.separator ›
+        //-   span.current Checkout
+      
+      if cartItems && cartItems.length > 0
+        .checkout-page-grid
+          // Left Column: Order Summary & Payment (Sticky)
+          .checkout-summary-column
+            .checkout-summary-card
+              h2
+                i.fas.fa-receipt
+                span Order Summary
+              
+              .checkout-summary-items
+                each cartItem in cartItems
+                  .checkout-summary-item
+                    .checkout-item-preview
+                      img(src=cartItem.productId.imageUrl alt=cartItem.productId.title)
+                      .checkout-item-details
+                        h4= cartItem.productId.title
+                        span.checkout-item-quantity ×#{cartItem.quantity}
+                    .checkout-item-total $#{(cartItem.productId.price * cartItem.quantity).toFixed(2)}
+              
+              .checkout-summary-totals
+                .checkout-total-row
+                  span.label Subtotal
+                  span.value#orderSubtotal $#{subtotal || '0.00'}
+                
+                .checkout-total-row.delivery-row
+                  span.label
+                    i.fas.fa-truck
+                    span Delivery Fee
+                  span.value#deliveryFee $5.00
+                
+                .checkout-total-divider
+                
+                .checkout-total-row.grand-total
+                  span.label Total Amount
+                  span.value#orderTotal $#{totalPrice || '0.00'}
+              
+              .checkout-payment-section
+                h3 
+                  i.fas.fa-credit-card
+                  span Payment Method
+                .checkout-payment-selection
+                  .checkout-payment-option.selected
+                    i.fas.fa-money-bill-wave
+                    .checkout-payment-info
+                      strong Cash Payment
+                      span Pay when you receive your order
+                
+                .checkout-payment-note
+                  p 
+                    i.fas.fa-info-circle
+                    span We currently accept cash only. Online payments coming soon!
+              
+              .checkout-order-submit-section
+                form(action="/create-order" method="POST" id="checkoutForm")
+                  input(type="hidden" name="deliveryMethod" value="delivery")
+                  input(type="hidden" name="subtotal" value=subtotal)
+                  input(type="hidden" name="deliveryFee" value="5")
+                  input(type="hidden" name="total" value=totalPrice)
+                  button.checkout-place-order-btn(type="submit")
+                    i.fas.fa-shopping-bag
+                    span Place Your Order
+                    span.checkout-order-total#btnTotal $#{totalPrice || '0.00'}
+                
+                a.checkout-back-to-cart(href="/cart")
+                  i.fas.fa-arrow-left
+                  span Return to Cart
+          
+          // Right Column: Checkout Steps (Main Form)
+          .checkout-form-column
+            .checkout-steps
+              // Step 1: Contact Information
+              .checkout-step.active
+                .checkout-step-header
+                  .checkout-step-number 1
+                  .checkout-step-info
+                    h3 Contact Information
+                    p We'll use this to confirm your order
+                
+                .checkout-step-content
+                  .checkout-form-grid
+                    .checkout-form-group
+                      label(for="customerName")
+                        i.fas.fa-user
+                        span Full Name *
+                      input#customerName(
+                        type="text" 
+                        name="customerName" 
+                        required 
+                        value=user ? user.name : ''
+                      )
+                    
+                    .checkout-form-group
+                      label(for="customerEmail")
+                        i.fas.fa-envelope
+                        span Email Address *
+                      input#customerEmail(
+                        type="email" 
+                        name="customerEmail" 
+                        required 
+                        value=user ? user.email : ''
+                      )
+                    
+                    .checkout-form-group
+                      label(for="customerPhone")
+                        i.fas.fa-phone
+                        span Phone Number *
+                      input#customerPhone(
+                        type="tel" 
+                        name="customerPhone" 
+                        required 
+                        value=user?user.phonNumber:''
+                        maxlength="11"
+                        pattern="[0-9]{11}"
+                      )
+                      //.checkout-field-note 11-digit Egyptian phone number (e.g., 01123456789)
+              
+              // Step 2: Delivery Method
+              .checkout-step
+                .checkout-step-header
+                  .checkout-step-number 2
+                  .checkout-step-info
+                    h3 Delivery Method
+                    p Choose how you'd like to receive your order
+                
+                .checkout-step-content
+                  .checkout-delivery-options
+                    .checkout-delivery-option.active(data-type="delivery")
+                      .checkout-option-icon
+                        i.fas.fa-home
+                      .checkout-option-content
+                        h4 Home Delivery
+                        p Delivered straight to your door
+                        .checkout-option-price +$5.00
+                      .checkout-option-select
+                        i.fas.fa-check
+                    
+                    .checkout-delivery-option(data-type="pickup")
+                      .checkout-option-icon
+                        i.fas.fa-car
+                      .checkout-option-content
+                        h4 Drive-through Pickup
+                        p Pick up at our restaurant
+                        .checkout-option-price Free
+                      .checkout-option-select
+                        i.fas.fa-check
+                  
+                  // Delivery Address (Conditional)
+                  #deliveryAddressSection.checkout-delivery-address-section
+                    .checkout-section-header
+                      h4
+                        i.fas.fa-map-marker-alt
+                        span Delivery Address
+                    
+                    .checkout-address-form
+                      .checkout-form-group
+                        label(for="deliveryAddress") Street Address *
+                        input#deliveryAddress(
+                          type="text" 
+                          name="deliveryAddress" 
+                        )
+                      
+                      .checkout-form-row
+                        .checkout-form-group
+                          label(for="buildingName") Building Name/Number
+                          input#buildingName(
+                            type="text" 
+                            name="buildingName" 
+                          )
+                        
+                        .checkout-form-group
+                          label(for="floor") Floor
+                          input#floor(
+                            type="text" 
+                            name="floor" 
+                          )
+                      
+                      .checkout-form-group
+                        label(for="apartment") Apartment/Unit
+                        input#apartment(
+                          type="text" 
+                          name="apartment" 
+                        )
+              
+              // Step 3: Special Requests
+              .checkout-step
+                .checkout-step-header
+                  .checkout-step-number 3
+                  .checkout-step-info
+                    h3 Special Instructions
+                    p Any notes for the kitchen or delivery?
+                
+                .checkout-step-content
+                  .checkout-special-requests
+                    textarea#specialRequests(
+                      name="specialRequests" 
+                      placeholder="Any allergies, dietary restrictions, or special preparation requests..."
+                      rows="4"
+                    )
+                    
+                    .checkout-request-tips
+                      p 
+                        i.fas.fa-lightbulb
+                        span Tip: Include apartment number, gate code, or special instructions here.
+      
+      else
+        .checkout-empty-state
+          .checkout-empty-icon
+            i.fas.fa-shopping-bag
+          h2 Your cart is empty
+          p Add some delicious items before checkout
+          a.checkout-browse-menu-btn(href="/menu")
+            i.fas.fa-utensils
+            span Browse Menu
+
+block scripts
+  script(src="/js/checkout.js")

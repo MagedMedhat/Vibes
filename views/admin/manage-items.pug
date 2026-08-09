@@ -1,0 +1,76 @@
+extends ../layouts/main-layout.pug
+
+
+block content
+  .admin-container
+    .admin-header
+      h1 Manage Menu Items
+      .admin-actions
+        a.add-new-btn(href="/admin/add-item")
+          i.fas.fa-plus
+          span Add New Item
+        a.back-btn(href="/menu")
+          i.fas.fa-arrow-left
+          span Back to Menu
+    
+    .admin-content
+      if items && items.length > 0
+        .items-stats
+          .stat-card
+            i.fas.fa-utensils
+            .stat-info
+              span.count= items.length
+              span.label Total Items
+          .stat-card
+            i.fas.fa-layer-group
+            .stat-info
+              span.count= categoriesCount ? categoriesCount : '0'
+              span.label Categories
+        
+        .items-table-container
+          table.items-table
+            thead
+              tr
+                th Image
+                th Name
+                th Category
+                th Price
+                //- th Status
+                th Actions
+            tbody
+              each item in items
+                tr.item-row(data-item-id=item._id)
+                  td.item-image-cell
+                    img.item-thumbnail(src=item.imageUrl alt=item.title)
+                  td.item-name
+                    strong= item.title
+                    p.item-desc-preview= item.description.length > 80 ? item.description.substring(0, 80) + '...' : item.description
+                  td.item-category
+                    span.category-badge= item.category
+                  td.item-price $#{item.price.toFixed(2)}
+                  //td.item-status
+                    span.status-badge.status-active Active
+                  td.item-actions
+                    .action-buttons
+                      a.edit-btn(href=`/admin/edit-item/${item._id}?edit=true` title="Edit Item")
+                        i.fas.fa-edit
+                      //- DELETE FORM with request body
+                      form.delete-form(
+                        action="/admin/delete-item" 
+                        method="POST"
+                      )
+                        input(type="hidden" name="itemId" value=item._id)
+                        button.delete-btn(type="submit" title="Delete Item")
+                          i.fas.fa-trash
+      
+      else
+        .empty-state
+          i.fas.fa-clipboard-list
+          h3 No Items Found
+          p Get started by adding your first menu item.
+          a.add-first-btn(href="/admin/add-item")
+            i.fas.fa-plus
+            span Add Your First Item
+
+block scripts
+  script(src="/js/manage-items.js")

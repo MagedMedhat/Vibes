@@ -1,0 +1,69 @@
+extends ../layouts/main-layout.pug
+
+block content
+  .cart-page-container
+    .cart-page-header
+      h1 Your Shopping Cart
+      a.cart-page-back-btn(href="/menu")
+        i.fas.fa-arrow-left
+        span Back to Menu
+    
+    if cartItems && cartItems.length > 0
+      .cart-page-content
+        .cart-page-items
+          each cartItem in cartItems
+            .cart-page-item-card
+              .cart-item-image
+                img(src=cartItem.productId.imageUrl alt=cartItem.productId.title)
+              
+              .cart-item-details
+                h3.cart-item-title= cartItem.productId.title
+                p.cart-item-description= cartItem.productId.description
+                span.cart-item-category= cartItem.productId.category
+              
+              .cart-item-quantity
+                .cart-quantity-controls
+                  form.cart-form(action="/cart-decrease" method="POST")
+                    input(type="hidden" name="itemId" value=cartItem.productId._id)
+                    button.cart-quantity-btn(type="submit") −
+                  input.cart-quantity-input(type="text" value=cartItem.quantity readonly)
+                  form.cart-form(action="/cart-increase" method="POST")
+                    input(type="hidden" name="itemId" value=cartItem.productId._id)
+                    button.cart-quantity-btn(type="submit") +
+              
+              .cart-item-price-section
+                span.cart-item-price $#{(cartItem.productId.price * cartItem.quantity).toFixed(2)}
+                form.cart-remove-form(action="/cart-delete-item" method="POST")
+                  input(type="hidden" name="itemId" value=cartItem.productId._id)
+                  button.cart-remove-btn(type="submit")
+                    i.fas.fa-trash
+        
+        .cart-page-summary
+          .cart-summary-card
+            h2 Order Summary
+            //- .cart-summary-row
+            //-   span Subtotal 
+            //-     //span#cart-items-count (Calculating...)
+            //-   span#cart-subtotal Calculating...
+            //- .cart-summary-row
+            //-   span Delivery
+            //-   span $5.00
+            .cart-summary-row.total
+              span Total Amount
+              span#cart-total-price Calculating...
+            
+            .cart-checkout-actions
+              a.cart-checkout-btn(href="/checkout") Proceed to Checkout
+              form(action="/clear-cart" method="POST")
+                button.cart-clear-btn(type="submit") Clear Cart
+    
+    else
+      .cart-empty-state
+        .cart-empty-icon
+          i.fas.fa-shopping-cart
+        h2 Your cart is empty
+        p Add some delicious items from our menu
+        a.cart-browse-menu-btn(href="/menu") Browse Menu
+
+block scripts
+  script(src="/js/cart.js")

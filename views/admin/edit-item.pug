@@ -1,0 +1,121 @@
+extends ../layouts/main-layout.pug
+
+block content
+  .admin-container
+    .admin-header
+      if editing
+        h1 Edit Menu Item
+      else
+        h1 Add New Menu Item
+      
+      //if editing
+      a.back-btn(href="/admin/manage-items") ← Back to Manage Items
+      //- else
+      //-   a.back-btn(href="/admin/manage-items") ← Back to Admin
+    
+    .form-container
+      form.item-form#itemForm(
+        method="POST" 
+        action=editing ? `/admin/edit-item` : '/admin/add-item'
+      )
+        .form-group
+          label(for="itemTitle") Item Title *
+          input#itemTitle(
+            type="text" 
+            name="title" 
+            required 
+            placeholder="Enter item name"
+            value=editing ? item.title : ''
+          )
+        
+        .form-group
+          label(for="itemImage") Image URL *
+          input#itemImage(
+            type="url" 
+            name="imageUrl" 
+            required 
+            placeholder="https://example.com/image.jpg"
+            value=editing ? item.imageUrl : ''
+          )
+          .image-preview#imagePreview
+            if editing && item.imageUrl
+              img(src=item.imageUrl alt="Current image")
+            else
+              p No image preview
+        
+        .form-group
+          label(for="itemDescription") Description *
+          textarea#itemDescription(
+            name="description" 
+            required 
+            placeholder="Describe the item..." 
+            rows="4"
+          )= editing ? item.description : ''
+        
+        .form-group
+          label(for="itemPrice") Price *
+          .price-input
+            span.currency-sign $
+            input#itemPrice(
+              type="number" 
+              name="price" 
+              step="0.01" 
+              min="0" 
+              required 
+              placeholder="0.00"
+              value=editing ? item.price : ''
+            )
+        
+        .form-group
+          label(for="itemCategory") Category *
+          select#itemCategory(name="category" required)
+            option(value="") Select Category
+            option(
+              value="appetizers" 
+              selected=editing && item.category === 'appetizers'
+            ) Appetizers
+            option(
+              value="main-courses" 
+              selected=editing && item.category === 'main-courses'
+            ) Main Courses
+            option(
+              value="desserts" 
+              selected=editing && item.category === 'desserts'
+            ) Desserts
+            option(
+              value="drinks" 
+              selected=editing && item.category === 'drinks'
+            ) Drinks
+            option(
+              value="specials" 
+              selected=editing && item.category === 'specials'
+            ) Specials
+        
+        //- Hidden field for item ID in edit mode
+        if editing
+          input(type="hidden" name="itemId" value=item._id)
+        
+        .form-actions
+          if editing
+            a.cancel-btn(href="/admin/manage-items") Cancel
+            button.btn-submit(type="submit") Update Item
+          else
+            button.btn-reset(type="reset") Clear Form
+            button.btn-submit(type="submit") Add Item
+    
+    .preview-section
+      h3 Live Preview
+      .item-preview#itemPreview
+        if editing
+          .preview-card
+            img(src=item.imageUrl alt=item.title)
+            h4= item.title
+            p.description= item.description
+            .price $#{item.price.toFixed(2)}
+            span.category= item.category
+        else
+          .preview-placeholder
+            p Fill the form to see preview
+
+block scripts
+  script(src="/js/edit-item.js")

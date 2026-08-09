@@ -1,0 +1,55 @@
+header
+  nav.navbar
+    .nav-left
+      label.burger(for="burger-toggle")
+        input(type="checkbox" id="burger-toggle")
+        span
+        span
+        span
+      a.logo(href="/") Vibes
+
+
+    .nav-right
+      if !isAuthenticated
+        a.btn(href="/login") Account
+
+      a.cart-btn(href="/cart")
+        i.fas.fa-shopping-cart
+        span Cart
+        span.cart-count #{cartCount || 0}
+
+  .sidebar#sidebar
+    h2 Options
+    .sidebar-buttons
+      a.btn(href="/menu") MENU
+      a.btn(href="/orders") View Orders
+      a.btn(href="mailto:test@example.com") Contact Us
+      if isAuthenticated
+        form(action="/logout" method="POST")
+          button.btn(type="submit")
+            i.fas.fa-sign-out-alt
+            span Logout
+
+      
+        
+
+
+    if isAuthenticated
+      //- Admin Section
+      .admin-section
+        button.admin-toggle#adminToggle
+          i.fas.fa-cog
+          span Admin Mode
+        
+        .admin-options
+          a.admin-option(href="/admin/add-item")
+            i.fas.fa-plus
+            span Add New Item
+          a.admin-option(href="/admin/manage-items")
+            i.fas.fa-edit
+            span Manage Items
+          a.admin-option(href="/admin/allOrders")
+            i.fas.fa-clipboard-list
+            span View Orders
+
+  .overlay#overlay

@@ -1,0 +1,15 @@
+doctype html
+html(lang="en")
+  include ../includes/head.pug
+  body
+    include ../includes/header.pug
+    main
+      block content
+    include ../includes/footer.pug
+
+    iframe(name="hiddenFrame" style="display:none;") 
+    
+    script(src="/js/sidebar.js")
+    script(src="/js/admin-sidebar.js")
+    script(src="/js/cart-counter.js")
+    block scripts

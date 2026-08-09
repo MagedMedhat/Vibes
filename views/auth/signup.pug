@@ -1,0 +1,75 @@
+extends ../layouts/main-layout.pug
+
+block content
+  .vibes-signup-container
+    .vibes-signup-card
+
+      .vibes-signup-header
+        h1 Join Vibes
+        p Create your account to start ordering
+
+      if errorMessage
+        .vibes-error
+          p= errorMessage
+
+      form.vibes-signup-form(action="/signup" method="POST")
+
+        .vibes-form-group
+          label(for="name") Full Name *
+          input#name(
+            type="text"
+            name="name"
+            required
+          )
+
+        .vibes-form-group
+          label(for="email") Email Address *
+          input#email(
+            type="email"
+            name="email"
+            required
+          )
+
+        .vibes-form-group
+          label(for="phone") Phone Number *
+          input#phone(
+            type="tel"
+            name="phone"
+            required
+            pattern="^(010|011|012|015)[0-9]{8}$"
+            maxlength="11"
+          )
+          .vibes-field-note
+            i.fas.fa-info-circle
+            span Must start with 010, 011, 012, or 015 (e.g., 01123456789)
+
+        .vibes-form-row
+          .vibes-form-group
+            label(for="password") Password *
+            input#password(
+              type="password"
+              name="password"
+              required
+              minlength="6"
+            )
+
+          .vibes-form-group
+            label(for="confirmPassword") Confirm Password *
+            input#confirmPassword(
+              type="password"
+              name="confirmPassword"
+              required
+              minlength="6"
+            )
+
+        button.vibes-signup-btn(type="submit")
+          i.fas.fa-user-plus
+          span Create Account
+
+        .vibes-signup-divider
+          span Already have an account?
+
+        .vibes-signup-footer
+          a.vibes-login-link(href="/login")
+            i.fas.fa-sign-in-alt
+            span Sign in to your account

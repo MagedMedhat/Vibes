@@ -1,0 +1,60 @@
+extends ../layouts/main-layout.pug
+
+block content
+  .vibes-login-container
+    .vibes-login-card
+      .vibes-login-header
+        h1 Welcome Back
+        p Sign in to your Vibes account
+      
+      if errorMessage 
+        .vibes-error
+          p=errorMessage 
+      
+      form.vibes-login-form#loginForm(action="/login" method="POST")
+        .vibes-form-group
+          label(for="email") Email Address
+          input#email(
+            type="email" 
+            name="email" 
+            required 
+            placeholder="your@email.com"
+          )
+        
+        .vibes-form-group
+          label(for="password") Password
+          input#password(
+            type="password" 
+            name="password" 
+            required 
+            placeholder="••••••••"
+          )
+        
+        .vibes-form-options
+          //- .vibes-remember-me
+          //-   input#remember(type="checkbox" name="remember")
+          //-   label(for="remember") Remember me
+          
+          //a.vibes-forgot-password(href="/forgot-password") Forgot password?
+        
+        button.vibes-login-btn(type="submit")
+          i.fas.fa-sign-in-alt
+          span Sign In
+        
+        //- .vibes-login-divider
+        //-   span Or continue with
+        
+        //- .vibes-social-login
+        //-   button.vibes-social-btn.google(type="button")
+        //-     i.fab.fa-google
+        //-     span Sign in with Google
+        //-   button.vibes-social-btn.facebook(type="button")
+        //-     i.fab.fa-facebook-f
+        //-     span Sign in with Facebook
+        
+        .vibes-login-footer
+          p Don't have an account? 
+            a.vibes-register-link(href="/signup") Sign up now
+
+block scripts
+  script(src="/js/login.js")

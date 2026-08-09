@@ -1,0 +1,120 @@
+/* ===== VIBES ORDERS PAGE (BLACK & GOLD) ===== */
+
+.orders-page {
+  padding: 2.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  background: #0f0f0f;
+  min-height: 100vh;
+}
+
+/* Empty state */
+.orders-empty {
+  text-align: center;
+  color: #aaa;
+  font-size: 1.6rem;
+  margin-top: 3rem;
+}
+
+/* Orders list */
+.orders {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Order item */
+.orders__item {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: 
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.orders__item:hover {
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15);
+  transform: translateY(-3px);
+  border-color: rgba(255, 215, 0, 0.6);
+}
+
+/* Order title */
+.orders__title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #FFD700;
+  letter-spacing: 0.5px;
+}
+
+/* Products list */
+.orders__products {
+  list-style: none;
+  padding: 0.8rem 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* Product row */
+.orders__products-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0;
+  font-size: 0.95rem;
+}
+
+/* Product name */
+.product-name {
+  color: #eee;
+}
+
+/* Quantity */
+.product-qty {
+  font-weight: 600;
+  color: #FFD700;
+}
+
+/* Subtle glow on hover */
+.orders__products-item:hover .product-name {
+  color: #FFD700;
+}
+
+/* Order user info */
+.orders__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.orders__user-name {
+  color: #FFD700;
+  font-weight: 600;
+}
+
+.orders__user-id {
+  color: #aaa;
+  font-family: monospace;
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+  .orders-page {
+    padding: 1.5rem;
+  }
+
+  .orders__title {
+    font-size: 1.05rem;
+  }
+
+  .orders__products-item {
+    font-size: 0.9rem;
+  }
+}
+
